@@ -16,13 +16,14 @@ public:
     double getBill(vector<int> product, vector<int> amount) {
         double total = 0.0;
         for (int i=0; i<product.size(); ++i) {
-            double currPrice = (double)amount[i] * idToPrice[product[i]];
-            if (customerIdex % n == n-1) {
-                currPrice *= ((100.0-discount) / 100);
-            }
-            total += currPrice;
+            total += (double)amount[i] * idToPrice[product[i]];
         }
-        ++customerIdex;
+        if (customerIdex % n == n-1) {
+            total *= ((100.0 - discount) / 100);
+            customerIdex = 0;
+        } else {
+            ++customerIdex;
+        }
         return total;
     }
 };
