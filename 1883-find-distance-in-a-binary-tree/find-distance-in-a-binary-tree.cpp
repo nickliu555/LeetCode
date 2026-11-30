@@ -17,7 +17,7 @@ public:
         return ans;
     }
 
-    // returns -1 if not found
+    // returns -1 if found neither or already found both
     int helper(TreeNode* node, int p, int q, int& ans) {
         if (node == nullptr || ans > 0) {
             return -1;
@@ -31,6 +31,7 @@ public:
             ret = 0;
             ans = 1 + std::max(left, right);
         } else if (left > -1 && right > -1) {
+            ++ret;
             ans = left + right + 2;
         } else if (ret > -1) {
             ++ret;
