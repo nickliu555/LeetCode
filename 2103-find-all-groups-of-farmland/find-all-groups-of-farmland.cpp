@@ -2,32 +2,31 @@ class Solution {
 public:
     vector<vector<int>> findFarmland(vector<vector<int>>& land) {
         vector<vector<int>> ans;
-        for (int r=0; r<land.size(); ++r) {
-            for (int c=0; c<land[0].size(); ++c) {
+        int m = land.size(), n = land[0].size();
+        for (int r=0; r<m; ++r) {
+            for (int c=0; c<n; ++c) {
                 if (land[r][c] == 1) {
-                    vector<int> curr = {INT_MAX, INT_MAX, -1, -1};
-                    dfs(r, c, land, curr);
-                    ans.push_back(curr);
+                    vector<int> coordinate = {r, c};
+                    pair<int,int> end = dfs(land, r, c);
+                    coordinate.push_back(end.first);
+                    coordinate.push_back(end.second);
+                    ans.push_back(coordinate);
                 }
             }
         }
         return ans;
     }
 
-    void dfs(int r, int c, vector<vector<int>>& land, vector<int>& curr) {
-        if (r<0 || r>=land.size() || c<0 || c>=land[0].size() || land[r][c] == 0) {
-            return;
-        }
+    pair<int, int> dfs(vector<vector<int>>& land, int r, int c) {
+        int m = land.size(), n = land[0].size();
+        if (r<0 || r>=m || c<0 || c>=n || land[r][c]!=1) return {-1, -1};
 
-        land[r][c] = 0;
-        curr[0] = std::min(curr[0], r);
-        curr[1] = std::min(curr[1], c);
-        curr[2] = std::max(curr[2], r);
-        curr[3] = std::max(curr[3], c);
+        land[r][c] = -1;
+        pair<int,int> right = dfs(land, r, c+1);
+        pair<int,int> down = dfs(land, r+1, c);
 
-        vector<int> dirs = {1,0,-1,0,1};
-        for (int i=0; i<4; ++i) {
-            dfs(r+dirs[i], c+dirs[i+1], land, curr);
-        }
+        r = std::max({r, right.first, down.first});
+        c = std::max({c, right.second, down.second});
+        return {r,c};
     }
 };
