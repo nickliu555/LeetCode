@@ -20,11 +20,10 @@ public:
                     newLetters[j] = letters[j]-num;
                 }
             }
-            if (ans.empty()) {
-                ans += newLetters;
-            } else {
-                ans += " " + newLetters;
+            if (!ans.empty()) {
+                ans += " ";
             }
+            ans += newLetters;
         }
         return ans;
     }
