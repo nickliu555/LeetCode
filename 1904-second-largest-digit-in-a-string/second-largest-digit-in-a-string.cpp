@@ -1,23 +1,18 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<bool> exists(11, false);
+        int first = -1, second = -1;
         for (char c: s) {
             if (std::isdigit(c)) {
-                exists[c-'0'] = true;
-            }
-        }
-
-        bool foundFirst = false;
-        for (int i=9; i>=0; --i) {
-            if (exists[i]) {
-                if (foundFirst) {
-                    return i;
-                } else {
-                    foundFirst = true;
+                int digit = c - '0';
+                if (digit > first) {
+                    second = first;
+                    first = digit;
+                } else if (digit < first && digit > second) {
+                    second = digit;
                 }
             }
         }
-        return -1;
+        return second;
     }
 };
